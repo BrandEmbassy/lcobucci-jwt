@@ -8,6 +8,7 @@ use Lcobucci\JWT\Decoder;
 use Lcobucci\JWT\Parser as ParserInterface;
 use Lcobucci\JWT\Token as TokenInterface;
 
+use Psr\Log\LoggerInterface;
 use function array_key_exists;
 use function count;
 use function explode;
@@ -21,9 +22,10 @@ final class Parser implements ParserInterface
 
     private Decoder $decoder;
 
-    public function __construct(Decoder $decoder)
+    public function __construct(Decoder $decoder, LoggerInterface $logger)
     {
         $this->decoder = $decoder;
+        $logger->info('Creating JWT Token Parser');
     }
 
     public function parse(string $jwt): TokenInterface
